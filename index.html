@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anas Assignment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-content">
+            <div class="auth-header">
+                <h2>Welcome to Our Assignment</h2>
+                <p>Connect with friends and the world around you.</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button class="tab-btn active" data-tab="login">Login</button>
+                <button class="tab-btn" data-tab="signup">Sign Up</button>
+            </div>
+
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <input type="email" id="loginEmail" placeholder="Email address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+                <button type="submit" class="auth-btn">Log In</button>
+                <div class="auth-links">
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+            </form>
+
+            <form id="signupForm" class="auth-form">
+                <div class="form-group">
+                    <input type="text" id="signupFirstName" placeholder="First name" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="signupLastName" placeholder="Last name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="signupEmail" placeholder="Email address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="signupPassword" placeholder="New password" required>
+                </div>
+                <div class="form-group">
+                    <input type="date" id="signupBirthday" required>
+                </div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="app" class="hidden">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">Anas's Assignment</div>
+                <div class="search-container">
+                    <input type="text" class="search-bar" placeholder="Search Posts" id="searchInput">
+                </div>
+                <nav class="nav-links">
+                    <a href="#" class="nav-link">Home</a>
+                    <a href="#" class="nav-link">Profile</a>
+                    <a href="#" class="nav-link">Messages</a>
+                    <div class="theme-toggle-container">
+                        <input type="checkbox" id="themeToggle" class="theme-toggle">
+                        <label for="themeToggle" class="theme-toggle-label">
+                            <span class="theme-toggle-slider"></span>
+                        </label>
+                    </div>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </nav>
+            </div>
+        </header>
+
+        <div class="container">
+            <aside class="sidebar left-sidebar">
+                <div class="profile-card">
+                    <div class="profile-info">
+                        <div class="profile-pic" id="userProfilePic"></div>
+                        <div class="profile-details">
+                            <div class="profile-name" id="currentUserName">User Name</div>
+                            <div class="profile-link">See your profile</div>
+                        </div>
+                    </div>
+                    <ul class="sidebar-menu">
+                        <li class="menu-item">
+                            <span class="menu-icon">👥</span>
+                            <span>Friends</span>
+                        </li>
+                        <li class="menu-item">
+                            <span class="menu-icon">👪</span>
+                            <span>Groups</span>
+                        </li>
+                        <li class="menu-item">
+                            <span class="menu-icon">🏪</span>
+                            <span>Marketplace</span>
+                        </li>
+                        <li class="menu-item">
+                            <span class="menu-icon">📺</span>
+                            <span>Watch</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="feed">
+                <section class="create-post">
+                    <div class="post-input">
+                        <div class="profile-pic" id="postUserPic"></div>
+                        <input type="text" class="post-trigger" placeholder="What's on your mind?" id="postTrigger">
+                    </div>
+                    <div class="post-actions">
+                        <div class="post-action" data-type="photo">
+                            <span class="action-icon">🖼️</span>
+                            <span>Photo/Video</span>
+                        </div>
+                        <div class="post-action" data-type="feeling">
+                            <span class="action-icon">😊</span>
+                            <span>Feeling/Activity</span>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="postsContainer" class="posts-container"></div>
+            </main>
+
+            <aside class="sidebar right-sidebar">
+                <div class="friend-requests-card">
+                    <h3 class="friend-requests-title">Friend Requests</h3>
+                    <div class="friend-requests-list" id="friendRequestsList"></div>
+                </div>
+
+                <div class="contacts-card">
+                    <h3 class="contacts-title">Contacts</h3>
+                    <div class="contacts-list" id="contactsList"></div>
+                </div>
+            </aside>
+        </div>
+
+        <div class="modal" id="postModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Create Post</h3>
+                    <span class="close-modal" id="closeModal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-user-info">
+                        <div class="profile-pic" id="modalUserPic"></div>
+                        <div class="modal-user-details">
+                            <div class="modal-user-name" id="modalUserName">User Name</div>
+                            <div class="privacy-setting">
+                                <select id="privacySelect">
+                                    <option value="public">🌐 Public</option>
+                                    <option value="friends">👥 Friends</option>
+                                    <option value="onlyme">👤 Only me</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <textarea class="post-textarea" placeholder="What's on your mind?" id="postContent"></textarea>
+                    <div class="image-url-input">
+                        <input type="url" id="imageUrl" placeholder="Enter image URL (optional)">
+                    </div>
+                    <div class="image-preview" id="imagePreview"></div>
+                    <div class="modal-actions">
+                        <button class="post-btn" id="submitPost">Post</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal" id="commentModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title">Add Comment</h3>
+                    <span class="close-modal" id="closeCommentModal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <textarea class="comment-textarea" placeholder="Write a comment..." id="commentContent"></textarea>
+                    <div class="modal-actions">
+                        <button class="post-btn" id="submitComment">Comment</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
